@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790090719604,
+      "tag": "0000_healthcare_core_schema",
+      "breakpoints": true
+    }
+  ]
 }
