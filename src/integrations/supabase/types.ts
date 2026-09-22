@@ -2515,6 +2515,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_account: { Args: { _full_name?: string }; Returns: string }
       current_employee_id: { Args: never; Returns: string }
       has_branch: { Args: { _branch: string }; Returns: boolean }
       has_perm: { Args: { _code: string }; Returns: boolean }
