@@ -2516,14 +2516,84 @@ export type Database = {
     }
     Functions: {
       claim_account: { Args: { _full_name?: string }; Returns: string }
+      close_counter_session: {
+        Args: { _note?: string; _physical_cash: number; _session: string }
+        Returns: Json
+      }
+      collect_payment: {
+        Args: {
+          _amount: number
+          _invoice: string
+          _mode: string
+          _reference?: string
+          _session?: string
+        }
+        Returns: Json
+      }
+      counter_session_totals: { Args: { _session: string }; Returns: Json }
+      create_booking: { Args: { _data: Json; _items: Json }; Returns: Json }
+      create_invoice: {
+        Args: {
+          _booking: string
+          _branch: string
+          _counter: string
+          _items: Json
+          _patient: string
+          _payments?: Json
+          _remarks?: string
+          _session: string
+        }
+        Returns: Json
+      }
       current_employee_id: { Args: never; Returns: string }
+      deliver_report: {
+        Args: {
+          _counter?: string
+          _method: string
+          _received_by_type: string
+          _receiver_id_number?: string
+          _receiver_id_type?: string
+          _receiver_name?: string
+          _receiver_phone?: string
+          _receiver_relation?: string
+          _remarks?: string
+          _report: string
+        }
+        Returns: string
+      }
       has_branch: { Args: { _branch: string }; Returns: boolean }
       has_perm: { Args: { _code: string }; Returns: boolean }
       is_employee: { Args: never; Returns: boolean }
+      log_audit: {
+        Args: {
+          _action: string
+          _branch?: string
+          _module: string
+          _new?: Json
+          _record_id: string
+          _record_type: string
+        }
+        Returns: undefined
+      }
       next_sequence: {
         Args: { _padding?: number; _prefix: string; _scope: string }
         Returns: string
       }
+      open_counter_session: {
+        Args: { _counter: string; _note?: string; _opening_cash: number }
+        Returns: string
+      }
+      process_refund: {
+        Args: {
+          _amount: number
+          _invoice: string
+          _mode: string
+          _reason: string
+          _session?: string
+        }
+        Returns: string
+      }
+      register_patient: { Args: { _data: Json }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
