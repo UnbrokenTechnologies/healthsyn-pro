@@ -159,7 +159,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="lg:pl-60">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-card/95 px-3 backdropozblur supports-[backdrop-filter]:bg-card/80 sm:px-4 no-print">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-card/95 px-3 backdrop-blur supports-[backdrop-filter]:bg-card/80 sm:px-4 no-print">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
@@ -174,7 +174,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </SheetContent>
           </Sheet>
 
-          <Select value={branchId ?? undefined} onValueChange={setBranchId}>
+          <Select value={branchId ?? ""} onValueChange={setBranchId}>
             <SelectTrigger className="h-9 w-[150px] sm:w-[210px]" aria-label="Active branch">
               <SelectValue placeholder="Select branch" />
             </SelectTrigger>
