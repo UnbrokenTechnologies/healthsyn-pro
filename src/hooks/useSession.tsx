@@ -77,7 +77,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     staleTime: 60_000,
     queryFn: async (): Promise<EmployeeProfile | null> => {
       // First sign-in claims the administrator account when none exists yet.
-      await supabase.rpc("claim_account", { _full_name: null });
+      await supabase.rpc("claim_account", {});
 
       const { data: emp, error } = await supabase
         .from("employees")
