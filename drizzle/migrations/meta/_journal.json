@@ -15,6 +15,13 @@
       "when": 1790090754944,
       "tag": "0001_bootstrap_and_seed",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790141198085,
+      "tag": "0002_business_logic_functions",
+      "breakpoints": true
     }
   ]
 }

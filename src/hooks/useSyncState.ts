@@ -5,7 +5,10 @@ export function useSyncState(): SyncState {
   const [state, setState] = useState<SyncState>(SyncManager.getState());
   useEffect(() => {
     SyncManager.start();
-    return SyncManager.subscribe(setState);
+    const unsubscribe = SyncManager.subscribe(setState);
+    return () => {
+      unsubscribe();
+    };
   }, []);
   return state;
 }
