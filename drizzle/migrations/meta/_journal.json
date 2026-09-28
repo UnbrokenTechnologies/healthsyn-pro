@@ -22,6 +22,13 @@
       "when": 1790141198085,
       "tag": "0002_business_logic_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790575408779,
+      "tag": "0003_fix_create_invoice_totals",
+      "breakpoints": true
     }
   ]
 }
