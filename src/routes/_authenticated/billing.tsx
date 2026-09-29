@@ -20,9 +20,8 @@ import { money } from "@/lib/format";
 const MODES = ["cash", "card", "upi", "online", "bank", "cheque", "wallet"] as const;
 
 export const Route = createFileRoute("/_authenticated/billing")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    bookingId: typeof search["bookingId"] === "string" ? (search["bookingId"] as string) : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { bookingId?: string } =>
+    typeof search["bookingId"] === "string" ? { bookingId: search["bookingId"] } : {},
   head: () => ({
     meta: [
       { title: "Billing Counter — MediCore" },
