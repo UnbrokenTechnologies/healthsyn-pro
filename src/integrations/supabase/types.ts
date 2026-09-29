@@ -2564,6 +2564,7 @@ export type Database = {
       has_branch: { Args: { _branch: string }; Returns: boolean }
       has_perm: { Args: { _code: string }; Returns: boolean }
       is_employee: { Args: never; Returns: boolean }
+      is_super_admin: { Args: never; Returns: boolean }
       log_audit: {
         Args: {
           _action: string
