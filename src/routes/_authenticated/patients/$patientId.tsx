@@ -32,7 +32,7 @@ function PatientProfile() {
         supabase.from("invoices").select("id, invoice_number, invoice_date, net_amount, paid_amount, due_amount, refunded_amount, payment_status, status").eq("patient_id", patientId).order("invoice_date", { ascending: false }),
         supabase.from("payments").select("id, payment_number, amount, payment_mode, received_at, status").eq("patient_id", patientId).order("received_at", { ascending: false }),
         supabase.from("diagnostic_reports").select("id, report_number, status, report_date, service:services(service_name)").eq("patient_id", patientId).order("report_date", { ascending: false }),
-        supabase.from("report_delivery_logs").select("*, employee:employees!employee_id(full_name, employee_code), report:diagnostic_reports(report_number)").eq("patient_id", patientId).order("delivered_at", { ascending: false }),
+        supabase.from("report_delivery_logs").select("*, employee:employees!delivered_by(full_name, employee_code), report:diagnostic_reports(report_number)").eq("patient_id", patientId).order("delivered_at", { ascending: false }),
       ]);
       if (patient.error) throw patient.error;
       return {
@@ -210,7 +210,6 @@ function PatientProfile() {
             <Info label="Patient type" value={d.patient.patient_type} />
             <Info label="Address" value={[d.patient.address, d.patient.city, d.patient.state, d.patient.pincode].filter(Boolean).join(", ")} />
             <Info label="Emergency contact" value={d.patient.emergency_contact_name ? `${d.patient.emergency_contact_name} (${d.patient.emergency_relation ?? "—"}) · ${d.patient.emergency_contact ?? ""}` : null} />
-            <Info label="Referring doctor" value={d.patient.doctor?.full_name} />
             <Info label="Registered" value={dt(d.patient.created_at)} />
           </dl>
         </TabsContent>
