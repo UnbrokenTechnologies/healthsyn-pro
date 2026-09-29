@@ -20,7 +20,9 @@ export const Route = createFileRoute("/_authenticated/settings")({
 });
 
 function SettingsPage() {
-  const { can, employee, roles, permissions } = useSession();
+  const { can, employee } = useSession();
+  const roles = (employee?.roles ?? []).map((r) => r.name);
+  const permissions = employee?.permissions ?? [];
 
   const data = useQuery({
     queryKey: ["settings"],

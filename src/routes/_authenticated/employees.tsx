@@ -27,7 +27,8 @@ export const Route = createFileRoute("/_authenticated/employees")({
 });
 
 function EmployeesPage() {
-  const { can, branches } = useSession();
+  const { can, employee } = useSession();
+  const branches = employee?.branches ?? [];
   const qc = useQueryClient();
   const [editing, setEditing] = useState<string | null>(null);
   const [roleId, setRoleId] = useState("");

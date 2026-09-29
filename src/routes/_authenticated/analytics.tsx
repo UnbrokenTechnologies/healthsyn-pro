@@ -24,7 +24,8 @@ export const Route = createFileRoute("/_authenticated/analytics")({
 });
 
 function AnalyticsPage() {
-  const { can, branches } = useSession();
+  const { can, employee } = useSession();
+  const branches = employee?.branches ?? [];
   const [days, setDays] = useState("30");
 
   const from = new Date(Date.now() - Number(days) * 86400000).toISOString();
