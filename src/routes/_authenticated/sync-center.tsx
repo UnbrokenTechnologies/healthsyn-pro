@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/common/states";
 import { Button } from "@/components/ui/button";
 import { useSyncState } from "@/hooks/useSyncState";
 import { OfflineDataService, getDeviceId } from "@/lib/offline/db";
-import { syncManager } from "@/lib/offline/sync";
+import { SyncManager } from "@/lib/offline/sync";
 import { dt } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/sync-center")({
@@ -28,7 +28,7 @@ function SyncCenter() {
 
   const queue = useQuery({
     queryKey: ["sync-queue", state.pending, state.failed, state.syncing],
-    queryFn: () => OfflineDataService.listQueue(),
+    queryFn: () => OfflineDataService.all(),
     refetchInterval: 5000,
   });
 
@@ -43,8 +43,8 @@ function SyncCenter() {
           <Button
             disabled={!state.online || state.syncing}
             onClick={async () => {
-              const res = await syncManager.syncNow();
-              toast.success(`${res.synced} record(s) uploaded${res.failed ? `, ${res.failed} failed` : ""}`);
+              await SyncManager.sync();
+              toast.success("Sync finished");
               void queue.refetch();
             }}
           >
@@ -57,8 +57,12 @@ function SyncCenter() {
         <MetricCard label="Connection" value={state.online ? "Online" : "Offline"} tone={state.online ? "success" : "warning"} />
         <MetricCard label="Waiting to upload" value={String(state.pending)} tone={state.pending > 0 ? "warning" : "default"} />
         <MetricCard label="Failed" value={String(state.failed)} tone={state.failed > 0 ? "danger" : "default"} />
-        <MetricCard label="Last sync" value={state.lastSync ? dt(state.lastSync) : "Never"} />
+        <MetricCard label="Last sync" value={state.lastSyncAt ? dt(state.lastSyncAt) : "Never"} />
       </section>
+
+      {state.lastError ? (
+        <p className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{state.lastError}</p>
+      ) : null}
 
       {rows.length === 0 ? (
         <EmptyState
@@ -71,25 +75,43 @@ function SyncCenter() {
           {rows.map((r) => (
             <li key={r.local_uuid} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
               <span>
-                {r.label ?? r.entity}
+                {r.label}
                 <span className="block text-xs text-muted-foreground">
                   {r.entity} · queued {dt(r.created_at_local)}
                   {r.error ? ` · ${r.error}` : ""}
                 </span>
               </span>
               <span className="flex items-center gap-2">
-                <StatusBadge status={r.status} />
-                {r.status === "failed" ? (
+                <StatusBadge status={r.sync_status} />
+                {r.sync_status === "failed" ? (
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={async () => {
-                      await OfflineDataService.retry(r.local_uuid);
+                      await OfflineDataService.updateLocal(r.local_uuid, { sync_status: "pending", error: null });
+                      await SyncManager.sync();
                       void queue.refetch();
                     }}
                   >
                     Retry
                   </Button>
+                ) : null}
+                {r.sync_status === "conflict" ? (
+                  <>
+                    <Button size="sm" variant="outline" onClick={async () => {
+                      await OfflineDataService.resolveConflict(r.local_uuid, "server");
+                      void queue.refetch();
+                    }}>
+                      Keep server
+                    </Button>
+                    <Button size="sm" onClick={async () => {
+                      await OfflineDataService.resolveConflict(r.local_uuid, "local");
+                      await SyncManager.sync();
+                      void queue.refetch();
+                    }}>
+                      Keep mine
+                    </Button>
+                  </>
                 ) : null}
               </span>
             </li>

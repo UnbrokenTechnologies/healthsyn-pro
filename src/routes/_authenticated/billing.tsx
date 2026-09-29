@@ -20,9 +20,8 @@ import { money } from "@/lib/format";
 const MODES = ["cash", "card", "upi", "online", "bank", "cheque", "wallet"] as const;
 
 export const Route = createFileRoute("/_authenticated/billing")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    bookingId: typeof search["bookingId"] === "string" ? (search["bookingId"] as string) : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { bookingId?: string } =>
+    typeof search["bookingId"] === "string" ? { bookingId: search["bookingId"] } : {},
   head: () => ({
     meta: [
       { title: "Billing Counter — MediCore" },
@@ -119,7 +118,7 @@ function BillingPage() {
           .filter((p) => Number(p.amount) > 0)
           .map((p) => ({ mode: p.mode, amount: Number(p.amount), reference: p.reference || null })) as never,
         _remarks: remarks || null,
-      });
+      } as never);
       if (error) throw error;
       return data as { invoice_id: string; invoice_number: string };
     },

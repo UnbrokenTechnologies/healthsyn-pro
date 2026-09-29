@@ -33,7 +33,7 @@ function AuditLogsPage() {
     queryFn: async () => {
       let q = supabase
         .from("audit_logs")
-        .select("*, employee:employees(full_name, employee_code), counter:billing_counters(counter_name)")
+        .select("*, employee:employees!employee_id(full_name, employee_code), counter:billing_counters(counter_name)")
         .eq("branch_id", branchId!)
         .order("created_at", { ascending: false })
         .limit(100);

@@ -55,7 +55,7 @@ function AccountsPage() {
       const [payments, refunds, expenses, transfers, sessions] = await Promise.all([
         supabase.from("payments").select("amount, payment_mode, counter_id").eq("branch_id", branchId!).gte("received_at", `${today}T00:00:00Z`),
         supabase.from("refunds").select("refund_amount").eq("branch_id", branchId!).gte("created_at", `${today}T00:00:00Z`),
-        supabase.from("expenses").select("*, employee:employees(full_name)").eq("branch_id", branchId!).eq("expense_date", today).order("created_at", { ascending: false }),
+        supabase.from("expenses").select("*, employee:employees!employee_id(full_name)").eq("branch_id", branchId!).eq("expense_date", today).order("created_at", { ascending: false }),
         supabase.from("cash_transfers").select("*").eq("branch_id", branchId!).gte("transferred_at", `${today}T00:00:00Z`).order("transferred_at", { ascending: false }),
         supabase.from("counter_sessions").select("*, counter:billing_counters(counter_name)").eq("branch_id", branchId!).gte("opened_at", `${today}T00:00:00Z`).order("opened_at", { ascending: false }),
       ]);

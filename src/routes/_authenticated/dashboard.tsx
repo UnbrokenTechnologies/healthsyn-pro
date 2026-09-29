@@ -55,7 +55,7 @@ function Dashboard() {
         supabase.from("invoices").select("net_amount, due_amount").eq("branch_id", branchId!).eq("status", "active").gte("invoice_date", from).lte("invoice_date", to),
         supabase.from("bookings").select("id, booking_number, status, token_number, created_at, patient:patients(full_name)").eq("branch_id", branchId!).gte("created_at", from).order("created_at", { ascending: false }).limit(8),
         supabase.from("patients").select("id", { count: "exact", head: true }).eq("branch_id", branchId!).gte("created_at", from),
-        supabase.from("counter_sessions").select("id, opened_at, opening_cash, status, counter:billing_counters(counter_name), employee:employees(full_name)").eq("branch_id", branchId!).in("status", ["open", "discrepancy"]).order("opened_at", { ascending: false }),
+        supabase.from("counter_sessions").select("id, opened_at, opening_cash, status, counter:billing_counters(counter_name), employee:employees!employee_id(full_name)").eq("branch_id", branchId!).in("status", ["open", "discrepancy"]).order("opened_at", { ascending: false }),
         supabase.from("diagnostic_reports").select("id", { count: "exact", head: true }).eq("branch_id", branchId!).in("status", ["report_ready", "report_approved"]),
         supabase.from("payments").select("amount, received_at").eq("branch_id", branchId!).eq("status", "confirmed").gte("received_at", startOfDay(subDays(today, 13)).toISOString()),
       ]);
@@ -112,7 +112,7 @@ function Dashboard() {
             ) : null}
             {can("billing.create") ? (
               <Button asChild size="sm">
-                <Link to="/billing">
+                <Link to="/billing" search={{}}>
                   <Receipt className="mr-1.5 h-4 w-4" /> New bill
                 </Link>
               </Button>

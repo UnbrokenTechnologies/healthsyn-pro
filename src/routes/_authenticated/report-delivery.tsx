@@ -71,7 +71,7 @@ function ReportDeliveryPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("report_delivery_logs")
-        .select("*, patient:patients(full_name, patient_code), report:diagnostic_reports(report_number), employee:employees(full_name, employee_code)")
+        .select("*, patient:patients(full_name, patient_code), report:diagnostic_reports(report_number), employee:employees!delivered_by(full_name, employee_code)")
         .eq("branch_id", branchId!)
         .order("delivered_at", { ascending: false })
         .limit(50);
@@ -99,7 +99,7 @@ function ReportDeliveryPage() {
         _receiver_id_number: receivedBy === "other" ? idNumber : null,
         _remarks: remarks || null,
         _counter: session?.counter_id ?? null,
-      });
+      } as never);
       if (error) throw error;
     },
     onSuccess: () => {

@@ -63,7 +63,7 @@ function CountersPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("counter_sessions")
-        .select("*, counter:billing_counters(counter_name), employee:employees(full_name, employee_code)")
+        .select("*, counter:billing_counters(counter_name), employee:employees!employee_id(full_name, employee_code)")
         .eq("branch_id", branchId!)
         .order("opened_at", { ascending: false })
         .limit(25);
@@ -78,7 +78,7 @@ function CountersPage() {
         _counter: counter,
         _opening_cash: Number(openingCash || 0),
         _note: openNote || null,
-      });
+      } as never);
       if (error) throw error;
       return data;
     },
@@ -104,7 +104,7 @@ function CountersPage() {
         _session: openSession!.id,
         _physical_cash: Number(physicalCash || 0),
         _note: closeNote || null,
-      });
+      } as never);
       if (error) throw error;
       return data;
     },
