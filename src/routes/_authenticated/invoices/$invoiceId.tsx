@@ -73,7 +73,7 @@ function InvoiceDetail() {
         _mode: payMode,
         _session: session?.id ?? null,
         _reference: payRef || null,
-      });
+      } as never);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -95,7 +95,7 @@ function InvoiceDetail() {
         _mode: refundMode,
         _reason: refundReason,
         _session: session?.id ?? null,
-      });
+      } as never);
       if (error) throw error;
     },
     onSuccess: () => {

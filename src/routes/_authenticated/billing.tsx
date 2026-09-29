@@ -119,7 +119,7 @@ function BillingPage() {
           .filter((p) => Number(p.amount) > 0)
           .map((p) => ({ mode: p.mode, amount: Number(p.amount), reference: p.reference || null })) as never,
         _remarks: remarks || null,
-      });
+      } as never);
       if (error) throw error;
       return data as { invoice_id: string; invoice_number: string };
     },

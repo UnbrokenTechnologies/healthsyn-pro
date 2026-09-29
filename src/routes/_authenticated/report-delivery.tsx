@@ -99,7 +99,7 @@ function ReportDeliveryPage() {
         _receiver_id_number: receivedBy === "other" ? idNumber : null,
         _remarks: remarks || null,
         _counter: session?.counter_id ?? null,
-      });
+      } as never);
       if (error) throw error;
     },
     onSuccess: () => {
