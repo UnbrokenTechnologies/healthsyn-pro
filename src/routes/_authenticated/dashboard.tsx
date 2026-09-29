@@ -112,7 +112,7 @@ function Dashboard() {
             ) : null}
             {can("billing.create") ? (
               <Button asChild size="sm">
-                <Link to="/billing">
+                <Link to="/billing" search={{}}>
                   <Receipt className="mr-1.5 h-4 w-4" /> New bill
                 </Link>
               </Button>

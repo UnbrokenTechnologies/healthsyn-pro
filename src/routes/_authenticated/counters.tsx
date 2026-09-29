@@ -78,7 +78,7 @@ function CountersPage() {
         _counter: counter,
         _opening_cash: Number(openingCash || 0),
         _note: openNote || null,
-      });
+      } as never);
       if (error) throw error;
       return data;
     },
@@ -104,7 +104,7 @@ function CountersPage() {
         _session: openSession!.id,
         _physical_cash: Number(physicalCash || 0),
         _note: closeNote || null,
-      });
+      } as never);
       if (error) throw error;
       return data;
     },
