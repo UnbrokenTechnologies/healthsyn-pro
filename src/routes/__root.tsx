@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { SessionProvider } from "@/hooks/useSession";
 import { supabase } from "@/integrations/supabase/client";
+import { registerServiceWorker } from "@/lib/offline/register-sw";
 
 function NotFoundComponent() {
   return (
