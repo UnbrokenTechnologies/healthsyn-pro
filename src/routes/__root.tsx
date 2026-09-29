@@ -118,9 +118,7 @@ function RootComponent() {
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
     });
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
-    }
+    registerServiceWorker();
     return () => sub.subscription.unsubscribe();
   }, [router, queryClient]);
 
