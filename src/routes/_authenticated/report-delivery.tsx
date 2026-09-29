@@ -71,7 +71,7 @@ function ReportDeliveryPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("report_delivery_logs")
-        .select("*, patient:patients(full_name, patient_code), report:diagnostic_reports(report_number), employee:employees(full_name, employee_code)")
+        .select("*, patient:patients(full_name, patient_code), report:diagnostic_reports(report_number), employee:employees!employee_id(full_name, employee_code)")
         .eq("branch_id", branchId!)
         .order("delivered_at", { ascending: false })
         .limit(50);
