@@ -1,0 +1,3 @@
+create policy "emproles_super_admin" on public.employee_roles for all to authenticated using (public.is_super_admin() or public.has_perm('employee.edit')) with check (public.is_super_admin() or public.has_perm('employee.edit'));
+create policy "empbranch_super_admin" on public.employee_branch_access for all to authenticated using (public.is_super_admin() or public.has_perm('employee.edit')) with check (public.is_super_admin() or public.has_perm('employee.edit'));
+create policy "employees_super_admin_all" on public.employees for all to authenticated using (public.is_super_admin()) with check (public.is_super_admin());
