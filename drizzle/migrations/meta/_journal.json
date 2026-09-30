@@ -29,6 +29,13 @@
       "when": 1790575408779,
       "tag": "0003_fix_create_invoice_totals",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790766128783,
+      "tag": "0004_super_admin_manage_employee_access",
+      "breakpoints": true
     }
   ]
 }
