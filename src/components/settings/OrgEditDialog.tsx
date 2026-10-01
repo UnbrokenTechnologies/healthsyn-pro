@@ -52,7 +52,7 @@ export function OrgEditDialog({ org }: { org: Org | null | undefined }) {
       : supabase.from("organizations").insert(payload as never);
     const { error } = await q;
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Organisation updated");
     qc.invalidateQueries({ queryKey: ["settings"] });
     setOpen(false);
