@@ -39,13 +39,14 @@ export function OrgEditDialog({ org }: { org: Org | null | undefined }) {
     }
   };
 
-  const save = async () => {
-    if (!form.name?.trim()) return toast.error("Name is required");
+  const save = async (): Promise<void> => {
+    const name = form["name"]?.trim();
+    if (!name) { toast.error("Name is required"); return; }
     setSaving(true);
     const payload: Record<string, string | null> = {};
     for (const [k, v] of Object.entries(form)) payload[k] = v.trim() === "" ? null : v.trim();
-    payload.name = form.name!.trim();
-    payload.currency = form.currency?.trim() || "INR";
+    payload["name"] = name;
+    payload["currency"] = form["currency"]?.trim() || "INR";
     const q = org?.id
       ? supabase.from("organizations").update(payload as never).eq("id", org.id)
       : supabase.from("organizations").insert(payload as never);
