@@ -67,9 +67,16 @@ function EmployeesPage() {
       if (error) throw error;
 
       if (roleId) {
-        await supabase.from("employee_roles").delete().eq("employee_id", editing);
-        const { error: rerr } = await supabase.from("employee_roles").insert({ employee_id: editing, role_id: roleId });
+        const { error: rerr } = await supabase
+          .from("employee_roles")
+          .upsert({ employee_id: editing, role_id: roleId }, { onConflict: "employee_id,role_id", ignoreDuplicates: true });
         if (rerr) throw rerr;
+        const { error: derr } = await supabase
+          .from("employee_roles")
+          .delete()
+          .eq("employee_id", editing)
+          .neq("role_id", roleId);
+        if (derr) throw derr;
       }
       if (branchId) {
         await supabase
