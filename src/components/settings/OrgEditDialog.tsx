@@ -39,7 +39,7 @@ export function OrgEditDialog({ org }: { org: Org | null | undefined }) {
     }
   };
 
-  const save = async (): Promise<void> => {
+  const save = async () => {
     const name = form["name"]?.trim();
     if (!name) { toast.error("Name is required"); return; }
     setSaving(true);
