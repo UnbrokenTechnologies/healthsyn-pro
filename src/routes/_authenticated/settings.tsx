@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { CenteredSpinner, PermissionDenied } from "@/components/common/states";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getDeviceId } from "@/lib/offline/db";
+import { OrgEditDialog } from "@/components/settings/OrgEditDialog";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -62,6 +63,11 @@ function SettingsPage() {
         </TabsList>
 
         <TabsContent value="organisation">
+          {can("settings.manage") && (
+            <div className="mb-3 flex justify-end">
+              <OrgEditDialog org={d.org} />
+            </div>
+          )}
           <dl className="grid gap-3 rounded-lg border bg-card p-4 text-sm sm:grid-cols-2">
             <Info label="Name" value={d.org?.name} />
             <Info label="Legal name" value={d.org?.legal_name} />
