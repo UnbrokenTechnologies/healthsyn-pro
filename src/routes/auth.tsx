@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Activity, Loader2 } from "lucide-react";
+import { Activity, Eye, EyeOff, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +38,8 @@ type SignUp = z.infer<typeof signUpSchema>;
 function AuthPage() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const [showSignInPw, setShowSignInPw] = useState(false);
+  const [showSignUpPw, setShowSignUpPw] = useState(false);
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
@@ -135,7 +137,23 @@ function AuthPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="password">Password</Label>
-                  <Input id="password" type="password" autoComplete="current-password" {...signInForm.register("password")} />
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showSignInPw ? "text" : "password"}
+                      autoComplete="current-password"
+                      className="pr-10"
+                      {...signInForm.register("password")}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowSignInPw((v) => !v)}
+                      aria-label={showSignInPw ? "Hide password" : "Show password"}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {showSignInPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                   <p className="text-xs text-destructive">{signInForm.formState.errors.password?.message}</p>
                 </div>
                 <Button type="submit" className="w-full" disabled={busy}>
@@ -162,7 +180,23 @@ function AuthPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="su-password">Password</Label>
-                  <Input id="su-password" type="password" autoComplete="new-password" {...signUpForm.register("password")} />
+                  <div className="relative">
+                    <Input
+                      id="su-password"
+                      type={showSignUpPw ? "text" : "password"}
+                      autoComplete="new-password"
+                      className="pr-10"
+                      {...signUpForm.register("password")}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowSignUpPw((v) => !v)}
+                      aria-label={showSignUpPw ? "Hide password" : "Show password"}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {showSignUpPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                   <p className="text-xs text-destructive">{signUpForm.formState.errors.password?.message}</p>
                 </div>
                 <Button type="submit" className="w-full" disabled={busy}>
