@@ -1,3 +1,4 @@
+import { useCompany } from "@/hooks/useCompany";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -141,16 +142,22 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
+  const { data: company } = useCompany();
+
   return (
     <div className="min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col bg-sidebar lg:flex">
         <div className="flex items-center gap-2 px-5 py-4">
-          <div className="grid h-8 w-8 place-items-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-            <Activity className="h-4 w-4" aria-hidden />
-          </div>
+          {company?.logo_url ? (
+            <img src={company.logo_url} alt="" className="h-8 w-8 rounded-md bg-card object-contain" />
+          ) : (
+            <div className="grid h-8 w-8 place-items-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
+              <Activity className="h-4 w-4" aria-hidden />
+            </div>
+          )}
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-sidebar-accent-foreground">MediCore</p>
-            <p className="text-[11px] text-sidebar-foreground/70">Healthcare Suite</p>
+            <p className="text-sm font-semibold text-sidebar-accent-foreground">{company?.name ?? "MediCore"}</p>
+            <p className="text-[11px] text-sidebar-foreground/70">{company?.tagline ?? "Healthcare Suite"}</p>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto pb-6">
@@ -167,7 +174,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-64 bg-sidebar p-0">
-              <SheetTitle className="px-5 py-4 text-sm font-semibold text-sidebar-accent-foreground">MediCore</SheetTitle>
+              <SheetTitle className="px-5 py-4 text-sm font-semibold text-sidebar-accent-foreground">{company?.name ?? "MediCore"}</SheetTitle>
               <div className="overflow-y-auto pb-8">
                 <NavList onNavigate={() => setMobileOpen(false)} />
               </div>

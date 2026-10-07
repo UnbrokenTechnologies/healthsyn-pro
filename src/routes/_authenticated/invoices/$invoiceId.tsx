@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { dt, money } from "@/lib/format";
+import { CompanyHeader, CompanyFooter } from "@/components/common/CompanyHeader";
 
 const MODES = ["cash", "card", "upi", "online", "bank", "cheque", "wallet"];
 
@@ -212,15 +213,7 @@ function InvoiceDetail() {
 
       <article className="print-area space-y-4 rounded-lg border bg-card p-5">
         <header className="flex flex-wrap items-start justify-between gap-4 border-b pb-4">
-          <div>
-            <h2 className="text-lg font-semibold">{inv.branch?.branch_name}</h2>
-            <p className="text-xs text-muted-foreground">
-              {[inv.branch?.address, inv.branch?.city, inv.branch?.state, inv.branch?.pincode].filter(Boolean).join(", ")}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {inv.branch?.phone} {inv.branch?.gst_number ? `· GSTIN ${inv.branch.gst_number}` : ""}
-            </p>
-          </div>
+          <CompanyHeader branch={inv.branch} />
           <div className="text-right text-sm">
             <p className="font-semibold">{inv.invoice_number}</p>
             <p className="text-xs text-muted-foreground">{dt(inv.invoice_date)}</p>
@@ -284,6 +277,7 @@ function InvoiceDetail() {
 
         <footer className="border-t pt-3 text-xs text-muted-foreground">
           {inv.remarks ? <p>Remarks: {inv.remarks}</p> : null}
+          <CompanyFooter />
           <p>This is a computer generated invoice.</p>
         </footer>
       </article>
