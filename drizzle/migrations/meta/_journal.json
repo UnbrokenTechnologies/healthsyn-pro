@@ -36,6 +36,13 @@
       "when": 1790766128783,
       "tag": "0004_super_admin_manage_employee_access",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791364842943,
+      "tag": "0005_company_settings_fields",
+      "breakpoints": true
     }
   ]
 }
