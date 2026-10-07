@@ -1457,6 +1457,11 @@ export type Database = {
       organizations: {
         Row: {
           address: string | null
+          alternate_phone: string | null
+          bank_details: string | null
+          cin_number: string | null
+          city: string | null
+          country: string | null
           created_at: string
           currency: string
           email: string | null
@@ -1466,8 +1471,12 @@ export type Database = {
           legal_name: string | null
           logo_url: string | null
           name: string
+          pan_number: string | null
           phone: string | null
+          pincode: string | null
           registration_number: string | null
+          state: string | null
+          tagline: string | null
           terms: string | null
           timezone: string
           updated_at: string
@@ -1475,6 +1484,11 @@ export type Database = {
         }
         Insert: {
           address?: string | null
+          alternate_phone?: string | null
+          bank_details?: string | null
+          cin_number?: string | null
+          city?: string | null
+          country?: string | null
           created_at?: string
           currency?: string
           email?: string | null
@@ -1484,8 +1498,12 @@ export type Database = {
           legal_name?: string | null
           logo_url?: string | null
           name: string
+          pan_number?: string | null
           phone?: string | null
+          pincode?: string | null
           registration_number?: string | null
+          state?: string | null
+          tagline?: string | null
           terms?: string | null
           timezone?: string
           updated_at?: string
@@ -1493,6 +1511,11 @@ export type Database = {
         }
         Update: {
           address?: string | null
+          alternate_phone?: string | null
+          bank_details?: string | null
+          cin_number?: string | null
+          city?: string | null
+          country?: string | null
           created_at?: string
           currency?: string
           email?: string | null
@@ -1502,8 +1525,12 @@ export type Database = {
           legal_name?: string | null
           logo_url?: string | null
           name?: string
+          pan_number?: string | null
           phone?: string | null
+          pincode?: string | null
           registration_number?: string | null
+          state?: string | null
+          tagline?: string | null
           terms?: string | null
           timezone?: string
           updated_at?: string
