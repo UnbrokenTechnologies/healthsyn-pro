@@ -73,9 +73,12 @@ function SettingsPage() {
             <Info label="Legal name" value={d.org?.legal_name} />
             <Info label="Phone" value={d.org?.phone} />
             <Info label="Email" value={d.org?.email} />
+            <Info label="Website" value={d.org?.website} />
             <Info label="GSTIN" value={d.org?.gst_number} />
+            <Info label="CIN" value={d.org?.cin_number} />
+            <Info label="PAN" value={d.org?.pan_number} />
             <Info label="Currency" value={d.org?.currency} />
-            <Info label="Address" value={d.org?.address} />
+            <Info label="Address" value={[d.org?.address, d.org?.city, d.org?.state, d.org?.pincode].filter(Boolean).join(", ")} />
             <Info label="Invoice footer" value={d.org?.invoice_footer} />
           </dl>
         </TabsContent>

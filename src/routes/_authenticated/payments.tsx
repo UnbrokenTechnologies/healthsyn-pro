@@ -1,3 +1,4 @@
+import { ReceiptDialog } from "@/components/payments/ReceiptDialog";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -97,6 +98,7 @@ function PaymentsPage() {
                     <th className="px-3 py-2">Received</th>
                     <th className="px-3 py-2">Mode</th>
                     <th className="px-3 py-2 text-right">Amount</th>
+                    <th className="px-3 py-2" />
                   </tr>
                 </thead>
                 <tbody className="divide-y">
@@ -116,6 +118,7 @@ function PaymentsPage() {
                       <td className="px-3 py-2">{dt(p.received_at)}</td>
                       <td className="px-3 py-2">{p.payment_mode}</td>
                       <td className="tabular px-3 py-2 text-right">{money(p.amount)}</td>
+                      <td className="px-3 py-2"><ReceiptDialog receipt={p} /></td>
                     </tr>
                   ))}
                 </tbody>
